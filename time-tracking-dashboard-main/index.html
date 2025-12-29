@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Time Tracking Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              Rubik: ['Rubik', 'sans-serif'],
+            },
+          },
+        },
+      }
+    </script>
+  </head>
+  <body
+    class="bg-[#0E1323] font-Rubik p-8 flex flex-col items-center justify-center min-h-screen"
+  >
+    <div
+      class="container max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-6"
+    >
+      <!-- Profile Card -->
+      <div
+        class="profile card md:col-span-1 bg-[#1c204b] text-white rounded-xl"
+      >
+        <div
+          class="profile-info text-xs block bg-[#5747ea] h-2/3 text-[#BBC0FF] p-12 rounded rounded-xl"
+        >
+          <img
+            src="images/image-jeremy.png"
+            alt="profile-pic"
+            class="w-12 h-12 rounded-full mb-4 border-2 border-white"
+          />
+          <div class="text-sm opacity-75 mb-1">Report for</div>
+          <span class="text-3xl text-white">Jeremy Robson</span>
+        </div>
+        <div class="timeframe text-[#5747ea] p-4">
+          <button type="button" class="timeframe-link block mb-2 text-white" data-target="daily" aria-pressed="true">
+            Daily
+          </button>
+          <button type="button" class="timeframe-link block mb-2" data-target="weekly" aria-pressed="false">
+            Weekly
+          </button>
+          <button type="button" class="timeframe-link block mb-2" data-target="monthly" aria-pressed="false">
+            Monthly
+          </button>
+        </div>
+      </div>
+
+      <!-- Activity Cards Daily -->
+      <div class="md:col-span-3">
+        <div
+          class="activity grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          id="daily"
+        >
+          <div class="bg-[#FF8B64] rounded-xl overflow-hidden">
+            <img
+              src="images/icon-work.svg"
+              alt="work-icon"
+              class="w-16 h-16 float-right mr-4"
+            />
+            <div
+              class="activity-work bg-[#1c204b] w-full mt-12 p-4 text-white rounded-xl space-y-8 z-10 relative"
+            >
+              <div class="flex justify-between items-center">
+                <span class="mr-2">Work</span>
+                <img
+                  src="images/icon-ellipsis.svg"
+                  alt=""
+                  class="ml-2"
+                />
+              </div>
+              <span class="text-5xl block">5hrs</span>
+              <!-- daily -->
+              <span class="text-sm text-[#BBC0FF]">Yesterday - 7hrs</span>
+              <!-- daily -->
+            </div>
+          </div>
+
+          <div class="bg-[#55C2E6] rounded-xl overflow-hidden">
+            <img
+              src="images/icon-play.svg"
+              alt="play-icon"
+              class="w-16 h-16 float-right mr-4"
+            />
+            <div
+              class="activity-play bg-[#1c204b] w-full mt-12 p-4 text-white rounded-xl space-y-8 z-10 relative"
+            >
+              <div class="flex justify-between items-center">
+                <span class="mr-2">Play</span>
+                <img
+                  src="images/icon-ellipsis.svg"
+                  alt="ellipsis-icon"
+                  class="ml-2"
+                />
+              </div>
+              <span class="text-5xl block">1hrs</span>
+              <!-- daily -->
+              <span class="text-sm text-[#BBC0FF]">Yesterday - 2hrs</span>
+              <!-- daily -->
+            </div>
+          </div>
+
+          <div class="bg-[#FF5E7D] rounded-xl overflow-hidden">
+            <img
+              src="images/icon-study.svg"
+              alt="study-icon"
+              class="w-16 h-16 float-right mr-4"
+            />
+            <div
+              class="activity-study bg-[#1c204b] w-full mt-12 p-4 text-white rounded-xl space-y-8 z-10 relative"
+            >
+              <div class="flex justify-between items-center">
+                <span class="mr-2">Study</span>
+                <img
+                  src="images/icon-ellipsis.svg"
+                  alt="ellipsis-icon"
+                  class="ml-2"
+                />
+              </div>
+              <span class="text-5xl block">0hrs</span>
+              <!-- daily -->
+              <span class="text-sm text-[#BBC0FF]">Yesterday - 1hr</span>
+              <!-- daily -->
+            </div>
+          </div>
+
+          <div class="bg-[#4BCFB2] rounded-xl overflow-hidden">
+            <img
+              src="images/icon-exercise.svg"
+              alt="exercise-icon"
+              class="w-16 h-16 float-right mr-4"
+            />
+            <div
+              class="activity-exercise bg-[#1c204b] w-full mt-12 p-4 text-white rounded-xl space-y-8 z-10 relative"
+            >
+              <div class="flex justify-between items-center">
+                <span class="mr-2">Exercise</span>
+                <img
+                  src="images/icon-ellipsis.svg"
+                  alt="ellipsis-icon"
+                  class="ml-2"
+                />
+              </div>
+              <span class="text-5xl block">1hrs</span>
+              <!-- daily -->
+              <span class="text-sm text-[#BBC0FF]">Yesterday - 1hr</span>
+              <!-- daily -->
+            </div>
+          </div>
+
+          <div class="bg-[#7335D2] rounded-xl overflow-hidden">
+            <img
+              src="images/icon-social.svg"
+              alt="social-icon"
+              class="w-16 h-16 float-right mr-4"
+            />
+            <div
+              class="activity-social bg-[#1c204b] w-full mt-12 p-4 text-white rounded-xl space-y-8 z-10 relative"
+            >
+              <div class="flex justify-between items-center">
+                <span class="mr-2">Social</span>
+                <img
+                  src="images/icon-ellipsis.svg"
+                  alt="ellipsis-icon"
+                  class="ml-2"
+                />
+              </div>
+              <span class="text-5xl block">1hrs</span>
+              <!-- daily -->
+              <span class="text-sm text-[#BBC0FF]">Yesterday - 3hrs</span>
+              <!-- daily -->
+            </div>
+          </div>
+
+          <div class="bg-[#F1C75B] rounded-xl overflow-hidden">
+            <img
+              src="images/icon-self-care.svg"
+              alt="self-care-icon"
+              class="w-16 h-16 float-right mr-4"
+            />
+            <div
+              class="activity-self-care bg-[#1c204b] w-full mt-12 p-4 text-white rounded-xl space-y-8 z-10 relative"
+            >
+              <div class="flex justify-between items-center">
+                <span class="mr-2">Self Care</span>
+                <img
+                  src="images/icon-ellipsis.svg"
+                  alt="ellipsis-icon"
+                  class="ml-2"
+                />
+              </div>
+              <span class="text-5xl block">0hrs</span>
+              <!-- daily -->
+              <span class="text-sm text-[#BBC0FF]"> Yesterday - 1hr</span>
+              <!-- daily -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity Cards Weekly -->
+
+        <div
+          class="activity grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 hidden"
+          id="weekly"
+        >
+          <div class="bg-[#FF8B64] rounded-xl overflow-hidden">
+            <img
+              src="images/icon-work.svg"
+              alt="work-icon"
+              class="w-12 h-12 float-right mr-4"
+            />
+            <div
+              class="activity-work bg-[#1c204b] w-full mt-8 p-4 text-white rounded-xl space-y-8 z-10 relative"
+            >
+              <div class="flex justify-between items-center">
+                <span class="mr-2">Work</span>
+                <img
+                  src="images/icon-ellipsis.svg"
+                  alt="ellipsis-icon"
+                  class="ml-2"
+                />
+              </div>
+              <span class="text-3xl block">32hrs</span>
+              <!-- weekly -->
+              <span class="text-sm text-[#BBC0FF] block"
+                >Last Week - 36hrs</span
+              >
+              <!-- weekly -->
+            </div>
+          </div>
+
+          <div class="bg-[#55C2E6] rounded-xl overflow-hidden">
+            <img
+              src="images/icon-play.svg"
+              alt="play-icon"
+              class="w-12 h-12 float-right mr-4"
+            />
+            <div
+              class="activity-play bg-[#1c204b] w-full mt-8 p-4 text-white rounded-xl space-y-8 z-10 relative"
+            >
+              <div class="flex justify-between items-center">
+                <span class="mr-2">Play</span>
+                <img
+                  src="images/icon-ellipsis.svg"
+                  alt="ellipsis-icon"
+                  class="ml-2"
+                />
+              </div>
+              <span class="text-3xl block">10hrs</span>
+              <!-- weekly -->
+              <span class="text-sm text-[#BBC0FF] block">Last Week - 8hrs</span>
+              <!-- weekly -->
+            </div>
+          </div>
+
+          <div class="bg-[#FF5E7D] rounded-xl overflow-hidden">
+            <img
+              src="images/icon-study.svg"
+              alt="study-icon"
+              class="w-12 h-12 float-right mr-4"
+            />
+            <div
+              class="activity-study bg-[#1c204b] w-full mt-8 p-4 text-white rounded-xl space-y-8 z-10 relative"
+            >
+              <div class="flex justify-between items-center">
+                <span class="mr-2">Study</span>
+                <img
+                  src="images/icon-ellipsis.svg"
+                  alt="ellipsis-icon"
+                  class="ml-2"
+                />
+              </div>
+              <span class="text-3xl block">4hrs</span>
+              <!-- weekly -->
+              <span class="text-sm text-[#BBC0FF] block">Last Week - 7hrs</span>
+              <!-- weekly -->
+            </div>
+          </div>
+
+          <div class="bg-[#4BCFB2] rounded-xl overflow-hidden">
+            <img
+              src="images/icon-exercise.svg"
+              alt="exercise-icon"
+              class="w-12 h-12 float-right mr-4"
+            />
+            <div
+              class="activity-exercise bg-[#1c204b] w-full mt-8 p-4 text-white rounded-xl space-y-8 z-10 relative"
+            >
+              <div class="flex justify-between items-center">
+                <span class="mr-2">Exercise</span>
+                <img
+                  src="images/icon-ellipsis.svg"
+                  alt="ellipsis-icon"
+                  class="ml-2"
+                />
+              </div>
+              <span class="text-3xl block">4hrs</span>
+              <!-- weekly -->
+              <span class="text-sm text-[#BBC0FF] block">Last Week - 5hrs</span>
+              <!-- weekly -->
+            </div>
+          </div>
+
+          <div class="bg-[#7335D2] rounded-xl overflow-hidden">
+            <img
+              src="images/icon-social.svg"
+              alt="social-icon"
+              class="w-12 h-12 float-right mr-4"
+            />
+            <div
+              class="activity-social bg-[#1c204b] w-full mt-8 p-4 text-white rounded-xl space-y-8 z-10 relative"
+            >
+              <div class="flex justify-between items-center">
+                <span class="mr-2">Social</span>
+                <img
+                  src="images/icon-ellipsis.svg"
+                  alt="ellipsis-icon"
+                  class="ml-2"
+                />
+              </div>
+              <span class="text-3xl block">5hrs</span>
+              <!-- weekly -->
+              <span class="text-sm text-[#BBC0FF] block"
+                >Last Week - 10hrs</span
+              >
+              <!-- weekly -->
+            </div>
+          </div>
+
+          <div class="bg-[#F1C75B] rounded-xl overflow-hidden">
+            <img
+              src="images/icon-self-care.svg"
+              alt="self-care-icon"
+              class="w-12 h-12 float-right mr-4"
+            />
+            <div
+              class="activity-self-care bg-[#1c204b] w-full mt-8 p-4 text-white rounded-xl space-y-8 z-10 relative"
+            >
+              <div class="flex justify-between items-center">
+                <span class="mr-2">Self Care</span>
+                <img
+                  src="images/icon-ellipsis.svg"
+                  alt="ellipsis-icon"
+                  class="ml-2"
+                />
+              </div>
+              <span class="text-3xl block">2hrs</span>
+              <!-- weekly -->
+              <span class="text-sm text-[#BBC0FF] block">
+                Last Week - 2hrs</span
+              >
+              <!-- weekly -->
+            </div>
+          </div>
+        </div>
+
+        <!--Activity Monthly -->
+        <div
+          class="activity grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 hidden"
+          id="monthly"
+        >
+          <div class="bg-[#FF8B64] rounded-xl overflow-hidden">
+            <img
+              src="images/icon-work.svg"
+              alt="work-icon"
+              class="w-12 h-12 float-right mr-4"
+            />
+            <div
+              class="activity-work bg-[#1c204b] w-full mt-8 p-4 text-white rounded-xl space-y-8 z-10 relative"
+            >
+              <div class="flex justify-between items-center">
+                <span class="mr-2">Work</span>
+                <img
+                  src="images/icon-ellipsis.svg"
+                  alt="ellipsis-icon"
+                  class="ml-2"
+                />
+              </div>
+              <span class="text-3xl block">103hrs</span>
+              <!-- monthly -->
+              <span class="text-sm text-[#BBC0FF] block"
+                >Last Month - 128hrs</span
+              >
+              <!-- monthly -->
+            </div>
+          </div>
+
+          <div class="bg-[#55C2E6] rounded-xl overflow-hidden">
+            <img
+              src="images/icon-play.svg"
+              alt="play-icon"
+              class="w-12 h-12 float-right mr-4"
+            />
+            <div
+              class="activity-play bg-[#1c204b] w-full mt-8 p-4 text-white rounded-xl space-y-8 z-10 relative"
+            >
+              <div class="flex justify-between items-center">
+                <span class="mr-2">Play</span>
+                <img
+                  src="images/icon-ellipsis.svg"
+                  alt="ellipsis-icon"
+                  class="ml-2"
+                />
+              </div>
+              <span class="text-3xl block">23hrs</span>
+              <!-- monthly -->
+              <span class="text-sm text-[#BBC0FF] block"
+                >Last Month - 29hrs</span
+              >
+              <!-- monthly -->
+            </div>
+          </div>
+
+          <div class="bg-[#FF5E7D] rounded-xl overflow-hidden">
+            <img
+              src="images/icon-study.svg"
+              alt="study-icon"
+              class="w-12 h-12 float-right mr-4"
+            />
+            <div
+              class="activity-study bg-[#1c204b] w-full mt-8 p-4 text-white rounded-xl space-y-8 z-10 relative"
+            >
+              <div class="flex justify-between items-center">
+                <span class="mr-2">Study</span>
+                <img
+                  src="images/icon-ellipsis.svg"
+                  alt="ellipsis-icon"
+                  class="ml-2"
+                />
+              </div>
+              <span class="text-3xl block">13hrs</span>
+              <!-- monthly -->
+              <span class="text-sm text-[#BBC0FF] block"
+                >Last Month - 19hrs</span
+              >
+              <!-- monthly -->
+            </div>
+          </div>
+
+          <div class="bg-[#4BCFB2] rounded-xl overflow-hidden">
+            <img
+              src="images/icon-exercise.svg"
+              alt="exercise-icon"
+              class="w-12 h-12 float-right mr-4"
+            />
+            <div
+              class="activity-exercise bg-[#1c204b] w-full mt-8 p-4 text-white rounded-xl space-y-8 z-10 relative"
+            >
+              <div class="flex justify-between items-center">
+                <span class="mr-2">Exercise</span>
+                <img
+                  src="images/icon-ellipsis.svg"
+                  alt="ellipsis-icon"
+                  class="ml-2"
+                />
+              </div>
+              <span class="text-3xl block">11hrs</span>
+              <!-- monthly -->
+              <span class="text-sm text-[#BBC0FF] block"
+                >Last Month - 18hrs</span
+              >
+              <!-- monthly -->
+            </div>
+          </div>
+
+          <div class="bg-[#7335D2] rounded-xl overflow-hidden">
+            <img
+              src="images/icon-social.svg"
+              alt="social-icon"
+              class="w-12 h-12 float-right mr-4"
+            />
+            <div
+              class="activity-social bg-[#1c204b] w-full mt-8 p-4 text-white rounded-xl space-y-8 z-10 relative"
+            >
+              <div class="flex justify-between items-center">
+                <span class="mr-2">Social</span>
+                <img
+                  src="images/icon-ellipsis.svg"
+                  alt="ellipsis-icon"
+                  class="ml-2"
+                />
+              </div>
+              <span class="text-3xl block">21hrs</span>
+              <!-- monthly -->
+              <span class="text-sm text-[#BBC0FF] block"
+                >Last Month - 23hrs</span
+              >
+              <!-- monthly -->
+            </div>
+          </div>
+
+          <div class="bg-[#F1C75B] rounded-xl overflow-hidden">
+            <img
+              src="images/icon-self-care.svg"
+              alt="self-care-icon"
+              class="w-12 h-12 float-right mr-4"
+            />
+            <div
+              class="activity-self-care bg-[#1c204b] w-full mt-8 p-4 text-white rounded-xl space-y-8 z-10 relative"
+            >
+              <div class="flex justify-between items-center">
+                <span class="mr-2">Self Care</span>
+                <img
+                  src="images/icon-ellipsis.svg"
+                  alt="ellipsis-icon"
+                  class="ml-2"
+                />
+              </div>
+              <span class="text-3xl block">7hrs</span>
+              <!-- monthly -->
+              <span class="text-sm text-[#BBC0FF] block">
+                Last Month - 11hrs</span
+              >
+              <!-- monthly -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="attribution text-center mt-8 text-gray-500 text-sm col-span-4">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge" target="_blank"
+        >Frontend Mentor</a
+      >. Coded by <a href="#">Deepthi Jayachandran Nair</a>.
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
